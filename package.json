@@ -1,0 +1,16 @@
+{
+  "name": "bingo-cha-de-casa-nova",
+  "version": "1.0.0",
+  "description": "Bingo presencial - Chá de Casa Nova da Laury",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "private": true,
+  "dependencies": {
+    "@upstash/redis": "^1.38.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.2.1"
+  }
+}

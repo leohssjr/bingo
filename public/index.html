@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bingo presencial - Chá de Casa Nova da Laury">
+  <title>Bingo da Laury</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Decorative confetti background -->
+  <div id="bg-confetti" class="bg-confetti" aria-hidden="true"></div>
+
+  <!-- Main container -->
+  <main class="bingo-container">
+    <!-- Title -->
+    <header class="bingo-header">
+      <h1 class="bingo-title">Bingo da Laury</h1>
+    </header>
+
+    <!-- Current Number Display -->
+    <section class="current-number-section" aria-label="Número sorteado atual">
+      <div id="current-ball" class="current-ball waiting">
+        <div class="ball-shine" aria-hidden="true"></div>
+        <div class="ball-inner">
+          <span id="current-number-text" class="ball-number">?</span>
+        </div>
+      </div>
+      <div class="draw-info">
+        <span id="draw-count" class="draw-count">0 / 90</span>
+      </div>
+    </section>
+
+    <!-- Drawn Numbers History -->
+    <section class="history-section" aria-label="Histórico de números sorteados">
+      <h2 class="section-title">Números Sorteados</h2>
+      <div id="history-grid" class="history-grid"></div>
+      <p id="history-empty" class="history-empty">Aguardando o primeiro sorteio...</p>
+    </section>
+  </main>
+
+  <!-- Confetti overlay for draw animation -->
+  <div id="confetti-overlay" class="confetti-overlay" aria-hidden="true"></div>
+
+  <script src="/js/bingo.js"></script>
+</body>
+</html>

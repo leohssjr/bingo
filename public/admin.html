@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel Administrativo - Bingo Chá de Casa Nova da Laury">
+  <title>Admin — Bingo Chá de Casa Nova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Background -->
+  <div id="bg-confetti" class="bg-confetti" aria-hidden="true"></div>
+
+  <div class="admin-container">
+
+    <!-- Login Card -->
+    <div id="login-section" class="login-card">
+      <h2>Painel do Bingo</h2>
+      <p>Faça login para controlar o sorteio</p>
+      <div id="login-error" class="login-error" role="alert"></div>
+      <form id="login-form" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label" for="username">Usuário</label>
+          <input class="form-input" type="text" id="username" name="username" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Senha</label>
+          <input class="form-input" type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-btn">Entrar</button>
+      </form>
+    </div>
+
+    <!-- Admin Panel (hidden until login) -->
+    <div id="admin-panel" class="admin-panel hidden">
+
+      <!-- Header -->
+      <div class="admin-header">
+        <h2>🎀 Painel do Bingo</h2>
+        <button class="btn btn-logout" id="logout-btn" type="button">Sair</button>
+      </div>
+
+      <!-- Draw Card -->
+      <div class="draw-card">
+        <button class="btn btn-draw" id="draw-btn" type="button">
+          🎱 Sortear Número
+        </button>
+        <div class="last-drawn" id="last-drawn-section" style="display:none;">
+          <span>Último número sorteado:</span>
+          <span class="last-drawn-number" id="last-drawn-number"></span>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value" id="stat-drawn">0</div>
+            <div class="stat-label">Sorteados</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="stat-remaining">90</div>
+            <div class="stat-label">Restantes</div>
+          </div>
+        </div>
+        <div class="drawn-list-title">Números sorteados:</div>
+        <div class="drawn-list" id="drawn-list"></div>
+      </div>
+
+      <!-- Reset -->
+      <div class="draw-card">
+        <button class="btn btn-reset" id="reset-btn" type="button">
+          🔄 Reiniciar Bingo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title">Reiniciar Bingo?</h3>
+      <p>Todos os números sorteados serão apagados. Esta ação não pode ser desfeita.</p>
+      <div class="modal-actions">
+        <button class="btn btn-modal-cancel" id="modal-cancel" type="button">Cancelar</button>
+        <button class="btn btn-modal-confirm" id="modal-confirm" type="button">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
